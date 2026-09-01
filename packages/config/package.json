@@ -1,0 +1,22 @@
+{
+  "name": "@wow/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Environment variable schemas and validated config loaders shared by web, mobile and server code.",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --ext .ts --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@wow/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed Supabase client factories and generated Database types — the single backend used by both web and mobile.",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --ext .ts --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "gen:types": "supabase gen types typescript --local > src/database.types.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

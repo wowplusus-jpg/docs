@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+.turbo/
+.expo/
+.expo-shared/
+web-build/
+
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Testing
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Mobile
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision

@@ -1,0 +1,13 @@
+export class UnauthenticatedError extends Error {
+  constructor(message = 'No authenticated session.') {
+    super(message);
+    this.name = 'UnauthenticatedError';
+  }
+}
+
+export class ForbiddenError extends Error {
+  constructor(message = 'You do not have permission to perform this action.') {
+    super(message);
+    this.name = 'ForbiddenError';
+  }
+}

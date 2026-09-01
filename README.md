@@ -1,55 +1,90 @@
-# Mintlify Starter Kit
+# WOW Janitorial Tracking
 
-Use the starter kit to get your docs deployed and ready to customize.
+Operational, reporting and billing source of truth for a commercial janitorial subcontracting
+business — mobile field app, management web portal, and shared backend. See
+`docs/PRODUCT_SPEC.md` for the full product spec and `TASKS.md` for current build status.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+**Current phase: Phase 0 — Foundation.** No operational features (scheduling, service visits,
+billing) exist yet — this phase is repository, environment, auth, database foundation, roles,
+audit infrastructure, and the design-system foundation. See `IMPLEMENTATION_PHASES.md` and
+`TASKS.md`.
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+## Structure
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+```
+apps/web/        Management portal — Next.js (App Router), TypeScript, Tailwind
+apps/mobile/     Field app for contractors — Expo (React Native), TypeScript, NativeWind
+packages/        Shared TypeScript packages (types, database, auth, config, utils, design-system,
+                 api, business-logic, reporting, routing)
+supabase/        PostgreSQL migrations, local config, seed data
+docs/            Architecture, database, security, reporting, compensation, offline-sync,
+                 design-system, test-plan and assumptions documentation
+business-data/   Landing zone for real business data being imported (see BUSINESS_DATA_DICTIONARY.md)
+```
 
-## AI-assisted writing
+Full rationale in `docs/ARCHITECTURE.md`.
 
-Set up your AI coding tool to work with Mintlify:
+## Prerequisites
+
+- Node.js 20+ (see `.nvmrc`)
+- pnpm 9+ (`corepack enable` will pick up the pinned version from `package.json#packageManager`)
+- [Supabase CLI](https://supabase.com/docs/guides/cli) for local backend development
+- A Supabase project (local via `supabase start`, or a hosted project) and, for mobile, the Expo
+  Go app or a simulator
+
+## Getting started
 
 ```bash
-npx skills add https://mintlify.com/docs
+pnpm install
+
+# Backend — from the supabase/ directory
+supabase start          # local Postgres + Auth + Storage
+supabase db reset        # applies supabase/migrations + supabase/seed.sql
+
+# Environment — copy and fill in real values (never commit the filled-in files)
+cp .env.example apps/web/.env.local
+cp .env.example apps/mobile/.env
+
+# Apps
+pnpm dev:web             # Next.js dev server
+pnpm dev:mobile          # Expo dev server
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+`supabase start` prints local API URL / anon key / service-role key — that's what goes into the
+`.env.local`/`.env` files above. See `.env.example` for what every variable is for.
 
-See the [AI tools guides](/ai-tools) for tool-specific setup.
+Because this app has no public signup (see `docs/SECURITY.md`), create your first user via the
+Supabase Studio Auth UI or the Auth admin API, setting `organization_id` (matching the seeded dev
+org id in `supabase/seed.sql`), `role` and `display_name` in the user's metadata — the
+`handle_new_user` trigger provisions the matching `profiles` row automatically.
 
-## Development
+## Common commands
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
+```bash
+pnpm typecheck   # tsc --noEmit across every package/app
+pnpm lint        # ESLint across every package/app
+pnpm test        # Vitest across every package that has tests (see docs/TEST_PLAN.md)
+pnpm format      # Prettier, repo-wide
 ```
-npm i -g mint
-```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## Documentation
 
-```
-mint dev
-```
+| File | Covers |
+|---|---|
+| `docs/PRODUCT_SPEC.md` | What this is, who it's for, the non-negotiable business rules |
+| `docs/ARCHITECTURE.md` | Monorepo layout, stack rationale, data flow |
+| `docs/DATABASE.md` | Schema conventions, current tables, full target entity list |
+| `docs/SECURITY.md` | Auth, RLS, secrets, credential handling, audit log |
+| `docs/ROUTING.md` | Mapping-provider abstraction, route data model |
+| `docs/REPORTING.md` | Filter/group/metric vocabulary for the report builder |
+| `docs/COMPENSATION.md` | Compensation methods, rule hierarchy, and billing |
+| `docs/OFFLINE_SYNC.md` | Offline mutation envelope, sync-state contract |
+| `docs/DESIGN_SYSTEM.md` | Color/type/spacing tokens, contrast verification |
+| `docs/TEST_PLAN.md` | What's tested today, what's planned per phase |
+| `docs/ASSUMPTIONS.md` | Decisions made where the source instructions left a choice open |
 
-View your local preview at `http://localhost:3000`.
+## Contributing
 
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Internal project — no external contribution process yet. Follow `docs/ARCHITECTURE.md`'s
+"Development discipline": read the phase you're in (`TASKS.md`), don't build ahead of it, and
+update `docs/` alongside code changes that affect what those documents describe.

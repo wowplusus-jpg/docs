@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "WOW Janitorial",
+    "slug": "wow-janitorial-tracking",
+    "scheme": "wowjanitorial",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wowjanitorial.tracking"
+    },
+    "android": {
+      "package": "com.wowjanitorial.tracking",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B5647"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

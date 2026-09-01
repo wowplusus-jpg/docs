@@ -1,0 +1,18 @@
+{
+  "name": "@wow/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared design tokens (color, type, spacing, radius) and Tailwind preset — one visual system for apps/web (Tailwind) and apps/mobile (NativeWind).",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --ext .ts --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

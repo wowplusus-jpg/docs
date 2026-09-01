@@ -1,0 +1,24 @@
+{
+  "name": "@wow/auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Role-based access control shared by web and mobile — thin wrapper over Supabase Auth + the profiles table.",
+  "license": "UNLICENSED",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint src --ext .ts --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@wow/database": "workspace:*",
+    "@wow/types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.2"
+  }
+}
